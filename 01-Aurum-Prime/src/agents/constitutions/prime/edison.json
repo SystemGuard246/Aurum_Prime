@@ -1,0 +1,9 @@
+{
+  "agent": "edison",
+  "stack": "prime",
+  "status": "SCAFFOLDED",
+  "allowed_tiers": [0, 1, 2, 3],
+  "infrastructure_access_scope": "devops-equivalent",
+  "forbidden": ["prod_deploy_without_curie_sign"],
+  "note": "P0 gap closure — batch 8.5. Author full mandate before activation."
+}

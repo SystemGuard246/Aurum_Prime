@@ -1,0 +1,144 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fmodern\fcharset0 Menlo-Regular;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww15360\viewh11400\viewkind0
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 AURUM v2.1 \'97 START HERE\
+\
+\
+STEP 1 \'97 Open the correct folder in Claude Code\
+\
+Open this directory in Claude Code:\
+~/Sync/Strategic Projects/Agentic Bots/Aurum Defense Build\
+\
+Claude Code will automatically read the CLAUDE.md file in that folder.\
+\
+\
+STEP 2 \'97 Paste this as your first message\
+\
+\
+You are building Aurum v2.1 \'97 a 5-agent TypeScript/Bun/Grammy.js Telegram bot\
+for a defense-tech autonomy company. Read CLAUDE.md in this directory before\
+doing anything else. It contains your complete build instructions.\
+\
+The full context package lives at:\
+  ~/Sync/Strategic Projects/Agentic Bots Documentation/0 Final Aurum Business Vision/claude_max_package/\
+\
+Read these files now, in this order:\
+\
+01-Strategy/\
+  01-Vision-Strategic-Builder-Path.md     \'97 mission, flywheel, 6 phases to $1B \'97 read this first, understand WHY\
+  02-Climb-Plan-Dynamic-Runbook.md        \'97 phase-by-phase dynamic execution plan, signals, state machine\
+  03-Build-Template-Outcomes-to-Agents.md \'97 the 14 business outcomes Aurum must serve \'97 features trace to outcomes\
+\
+02-Build-Spec/\
+  CLAUDE.md          \'97 build rules, agent mandates, DB schema, env vars (same content as the one in the build dir)\
+  Technical-BRD.md   \'97 full technical spec, every interface/table/command defined here\
+\
+03-Execution/\
+  Execution-Plan-Tasks.csv    \'97 master task list, batch by batch \'97 this is your worklist\
+  Feature-Adoption-Grid.csv   \'97 framework adoption decisions (LangGraph, CrewAI patterns, etc.)\
+\
+\
+The existing code to repurpose is in:\
+  aurum/telegram-bot/   (brain.ts, orchestrator.ts, gateway.ts, db.ts, heartbeat.ts, ...)\
+  aurum/security/       (audit-chain.ts, api-resilience.ts, crypto-store.ts, ...)\
+\
+All new code goes into:\
+  aurum/telegram-bot/src/   (already scaffolded with stub files)\
+\
+\
+Rules you must follow:\
+- Work through Execution-Plan-Tasks.csv batch by batch.\
+- Update Status column: TODO -> IN_PROGRESS -> DONE.\
+- Never start Batch N+1 until Batch N lint gate passes (pnpm lint, zero warnings, zero errors).\
+- Use claude-opus-4-7 for PLAN steps, claude-sonnet-4-6 for everything else.\
+- Never git push.\
+- Never auto-submit anything \'97 all irreversible actions require HITL approval.\
+- Use Bun, not Node (bun <file>, bun test, bun install, bun:sqlite).\
+\
+Batch order (13 batches):\
+  B0    \'97 Pre-flight\
+  B1    \'97 Observability\
+  B1.5  \'97 Runtime (SwarmClaw port)\
+  B2    \'97 Identity (prime-directive, MANDATEs, SOULs)\
+  B3    \'97 Security (11 modules + 7 critical bug fixes + DB schema)\
+  B3.5  \'97 Compliance (CMMC L1 tracker, ITAR guard, RBAC, audit export)\
+  B4    \'97 Core (decision-gate, outcome-logger)\
+  B4.5  \'97 LangGraph (StateGraph, checkpointer, HITL interrupt)\
+  B5    \'97 Agents (5 agent index.ts + gateway + heartbeat + doctor + entry.ts)\
+  B5.5  \'97 Commercial (Iris extended scanner, Victor product engine, Solomon capital, Climb state machine)\
+  B6    \'97 Self-Evolution (improvement-cycle, failure-postmortem, skill-synthesizer)\
+  B6.5  \'97 Learning (pattern-engine, preference-model, knowledge-writer)\
+  B7    \'97 Validation\
+\
+Start with Batch 0 (B0-001 through B0-009).\
+First task: read all 7 files above, confirm you understand the mission (defense AI\
+autonomy for offroad ground + aerial unmanned systems in contested environments)\
+and the Strategic Builder Path (Phase 0 foundation \'97> Phase 5 compounding to $1B\
+over 10 years), then tell me your plan for Batch 0 before touching any code.\
+\
+\
+STEP 3 \'97 Each new session (copy-paste to resume):\
+\
+\
+I am resuming the Aurum v2.1 build. Read CLAUDE.md in this directory.\
+Check 03-Execution/Execution-Plan-Tasks.csv in the context package \'97 find all\
+steps marked IN_PROGRESS or the first TODO step after the last DONE step.\
+Tell me exactly where we are, which climb phase we are in (per\
+01-Strategy/02-Climb-Plan-Dynamic-Runbook.md), and what the next task is,\
+then continue from there.\
+\
+\
+FOLDER LAYOUT\
+\
+claude_max_package/\
+\uc0\u9500 \u9472 \u9472  00-START-HERE.rtf               (this file)\
+\uc0\u9500 \u9472 \u9472  01-Strategy/                    (why + how the climb works)\
+\uc0\u9474    \u9500 \u9472 \u9472  01-Vision-Strategic-Builder-Path.md\
+\uc0\u9474    \u9500 \u9472 \u9472  02-Climb-Plan-Dynamic-Runbook.md\
+\uc0\u9474    \u9492 \u9472 \u9472  03-Build-Template-Outcomes-to-Agents.md\
+\uc0\u9500 \u9472 \u9472  02-Build-Spec/                  (what Claude reads to code)\
+\uc0\u9474    \u9500 \u9472 \u9472  CLAUDE.md\
+\uc0\u9474    \u9492 \u9472 \u9472  Technical-BRD.md\
+\uc0\u9492 \u9472 \u9472  03-Execution/                   (operational sheets)\
+     \uc0\u9500 \u9472 \u9472  Execution-Plan-Tasks.csv\
+     \uc0\u9492 \u9472 \u9472  Feature-Adoption-Grid.csv\
+\
+\
+THE 6-PHASE STRATEGIC BUILDER PATH\
+\
+Phase 0  Foundation        No income. 6 months. Study the lane cold. Ship 3 digital products.\
+Phase 1  Insight            First SBIR Phase I win. First paid pilot. Problem notebook from root-cause analysis.\
+Phase 2  Focused Creation   Ship Aurum Core v1 (sim + edge autonomy). Pre-seed closed. SECRET clearance in motion.\
+Phase 3  Strategic Launch   First OTA / prototype contract. 3 SBIR Phase Is in flight. First demo telemetry.\
+Phase 4  Evolution          Program of Record win. Seed + Series A. Prime teaming agreements. Acquire small competitors.\
+Phase 5  Compounding        $1B ARR. IPO or strategic acquisition. De facto autonomy standard across US + AUKUS + NATO.\
+\
+\
+THE 5 SESSIONS (how to spread the build)\
+\
+Session 1 (3 hrs) \'97 B0 + B1 + B1.5 + B2: archive cleanup, observability, SwarmClaw runtime port, all identity files\
+Session 2 (4 hrs) \'97 B3 + B3.5: 11 security modules + 7 critical bug fixes + CMMC/ITAR compliance\
+Session 3 (3 hrs) \'97 B4 + B4.5: decision gate, outcome logger, full LangGraph wiring\
+Session 4 (4 hrs) \'97 B5 + B5.5: 5 agent files, gateway, heartbeat, doctor, entry point, commercial capabilities, climb state machine\
+Session 5 (3 hrs) \'97 B6 + B6.5 + B7: self-evolution loop + learning port + validation tests + ship\
+\
+\
+CRITICAL THINGS MAX MUST NOT DO\
+\
+X Never git push \'97 local commits only.\
+X Never auto-submit proposals, emails, or government forms.\
+X Never modify src/agents/mythos/prime-directive.ts after it is created.\
+X Never weaken any MANDATE.json permission.\
+X Never skip a lint gate \'97 fix every warning before the next batch.\
+X Never write stubs where the CSV says "no stubs".\
+X Never remove an ITAR flag or CMMC risk flag from Victor or Iris output.\
+X Never pivot the wedge. Offroad ground + aerial + contested-environment. Forever.\
+\
+\
+Aurum Systems \'97 One company. One mission. One moat.\
+Phase 0 (study the lane) \'97> Phase 5 ($1B ARR). Agents execute. Founder decides.\
+}

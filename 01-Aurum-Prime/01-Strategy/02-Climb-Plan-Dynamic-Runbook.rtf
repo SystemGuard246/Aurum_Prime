@@ -1,0 +1,488 @@
+{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 AURUM CLIMB PLAN \u8212- THE DYNAMIC RUNBOOK\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Operating Playbook | April 2026 | Confidential}\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\i This is the plan Aurum reads to know where the business is, what must happen next, and which agent owns it. The VISION tells you WHY. The BUILD_TEMPLATE tells you WHAT Aurum does. This tells you HOW the climb executes \u8212- phase by phase, week by week, signal by signal.}\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\i Linear. Bottom-up. Start at Phase 0 with no income. Every phase earned before the next.}\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 HOW AURUM USES THIS DOCUMENT\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Aurum is state-aware. Three facts drive every agent decision:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab {\b Current phase} \u8212- stored as {\f1 config.climb_phase} (0\u8211-5). Starts at 0 on cold boot.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab {\b Exit criteria progress} \u8212- each phase has 4\u8211-8 advancement signals. Stored as {\f1 climb_signals} rows ({\f1 signal_id, phase, met, met_at, evidence_ref}).\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab {\b Time-in-phase} \u8212- {\f1 config.climb_phase_entered_at}. Used to detect stalls.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Every morning at 9 AM, Marcus runs {\f1 climbStatus()}: - Current phase + time-in-phase - Signals met / unmet - Next 3 actions per agent, ranked by signal impact - Stall warning if time-in-phase exceeds phase\u8217's duration target by >25%\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Every Friday at 5 PM, Solomon runs {\f1 phaseReview()}: - Are we advancing or stalling? - Which agent is the current bottleneck? - Recommend: stay in phase, advance to next, or pivot tactic (not wedge) - Output: 1-page founder memo, HITL-gated before any external communication\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Phase advancement is HITL-gated. Aurum never auto-advances. Founder confirms {\f1 climb:advance} after reviewing Solomon\u8217's memo.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 PHASE 0 \u8212- FOUNDATION\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Duration target:} 6 months. Stall threshold: 7.5 months. {\b Revenue target:} $0\u8211-$5K (digital products only; not the point). {\b Capital state:} Self-funded. No runway clock yet.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Entry state (cold start)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Nothing built. No contracts. No pilots. No clearance. No team.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Founder has some technical background but not yet domain-expert in defense autonomy.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Exit criteria (must hit all 6 to advance)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab {\b Lane mastery} \u8212- founder can articulate the offroad+air+contested-environment wedge cold, including named programs (RCV family, SMET, FTUAS, CCA, Launched Effects, RACER, Replicator) and budget lines\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab {\b Competitor map} \u8212- Forterra, Overland AI, Shield AI, Anduril, Applied Intuition, Kodiak, Skydio \u8212- their stacks, their gaps, their contract history (from USASpending)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab {\b Problem notebook} \u8212- 25+ root-cause entries: \u8220"what a warfighter needs / why existing stacks fail / which primitive is missing.\u8221" Evidence-sourced, not speculative.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab {\b 3 digital products shipped} \u8212- multi-domain autonomy architecture playbook, autonomy procurement guide, operator training module. Priced $30\u8211-$2,500. At least 10 paying customers across the three products combined.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 5.\tx360\tab {\b 5 operator interviews logged} \u8212- real conversations with active-duty or recently-separated operators, vehicle crew, UAS operators, or program office staff. Evidence stored in {\f1 memories} with {\f1 tag:operator_interview}.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 6.\tx360\tab {\b Aurum operational} \u8212- 5 agents passing all B7 validation tests. Founder using daily.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Founder\u8217's week (Phase 0)\par}
+{
+\trowd \trgaph120
+\clbrdrb\brdrs\cellx4320\clbrdrb\brdrs\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Day\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Allocation\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Mon\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 6h study \u8212- one DoD program deep-dive (read CDD, read congressional budget notes, read prime press releases)\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Tue\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 6h build \u8212- Aurum features + product drafts\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Wed\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 6h operator reach-out \u8212- LinkedIn, veteran networks, conferences, SOFWERX events\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Thu\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 6h writing \u8212- problem notebook, product content, narrative\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Fri\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 4h review with Solomon \u8212- phase signals, what moved, what\u8217's stuck\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Sat\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 4h build + rest\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Sun\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Off or light reading\par}
+\cell}
+}
+\intbl\row}
+{\pard \ql \f0 \sa180 \li0 \fi0 \par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Agent workstreams (Phase 0)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Marcus} \u8212- daily brief at 9 AM: yesterday\u8217's notebook entries, today\u8217's priority, operator follow-ups due. Route all inbound to the right agent.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Iris} \u8212- run every 6h against SAM, SBIR, DIU, SOFWERX, AFWERX. Score every opportunity but mark {\f1 phase:0 stage:observe_only} \u8212- these are signal gathering, not bid targets. Track award winners via USASpending for competitor map.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Victor} \u8212- draft the 3 digital products. Each gets version history. {\f1 [HUMAN_REQUIRED: pricing]} on every product until founder locks price.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Archimedes} \u8212- dormant. No demos yet. Keep test-run schema ready.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Solomon} \u8212- weekly Friday phase review. Track problem notebook count, operator interview count, digital product sales. Flag if any signal is stuck >3 weeks.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Dynamic metrics tracked\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 problem_notebook_entries} (target: 25)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 operator_interviews_logged} (target: 5)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 digital_products_shipped} (target: 3)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 digital_product_customers} (target: 10)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 competitor_map_depth} (target: 8 competitors, 3 data points each)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 aurum_lint_gate_passes} (target: all B0\u8211-B7 batches)\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Risk flags Aurum escalates\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 operator_interviews_logged = 0} after 6 weeks \u8594 ? Solomon: \u8220"we are building blind\u8221"\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 digital_products_shipped < 3} after 4 months \u8594 ? Solomon: \u8220"shipping is slow, likely perfectionism\u8221"\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 problem_notebook_entries < 10} after 3 months \u8594 ? Marcus: \u8220"stop building, go talk to operators\u8221"\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Time-in-phase > 7.5 months \u8594 ? Solomon forces founder memo: advance, reset, or pivot-within-wedge\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 PHASE 1 \u8212- INSIGHT\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Duration target:} 6 months. Stall threshold: 9 months. {\b Revenue target:} $50K\u8211-$300K (first SBIR Phase I + first paid pilot). {\b Capital state:} Still self-funded or F&F. Burn starts when first hire comes on.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Entry state\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Phase 0 all 6 signals met. Founder has lane mastery and a notebook of real problems.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Exit criteria (must hit all 7)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab {\b 1 SBIR Phase I won} \u8212- Army, Navy, SOCOM, AFWERX, or SpaceWERX. ~$75K\u8211-$250K. Topic must match the wedge.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab {\b 2 more SBIR Phase I proposals submitted} \u8212- in flight, awaiting selection\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab {\b 1 paid pilot signed} \u8212- defense (SOFWERX rapid prototype, DIU commercial solution) OR commercial dual-use (mining, ag, forestry offroad). $10K\u8211-$50K range.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab {\b First technical co-founder / employee #1 signed} \u8212- autonomy engineer, robotics, or ML. Equity + salary package executed.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 5.\tx360\tab {\b Insight doc published} \u8212- 1 deep technical whitepaper on the wedge. Distributed to 200+ operators, primes, investors. Becomes the credibility artifact.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 6.\tx360\tab {\b Pre-seed investor pipeline: 30 conversations logged} \u8212- not yet closed, but active data room reads and term-sheet discussions.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 7.\tx360\tab {\b CMMC Level 1: 15/15 practices} \u8212- required before any CUI-adjacent contract work.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Founder\u8217's week (Phase 1)\par}
+{
+\trowd \trgaph120
+\clbrdrb\brdrs\cellx4320\clbrdrb\brdrs\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Day\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Allocation\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Mon\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 4h SBIR writing \u8212- proposal cycles are tight, budget the time\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Tue\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 4h build + technical co-founder pairing\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Wed\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 4h BD \u8212- program office calls, prime BD calls, pilot customer calls\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Thu\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 4h investor \u8212- pre-seed conversations, data room updates\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Fri\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 4h Solomon review + board-style internal update\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Sat\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 4h build + family\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Sun\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Off\par}
+\cell}
+}
+\intbl\row}
+{\pard \ql \f0 \sa180 \li0 \fi0 \par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Agent workstreams (Phase 1)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Marcus} \u8212- daily brief now includes: SBIR deadlines, investor follow-ups due, pilot milestones. Escalate any > 48h stale follow-up.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Iris} \u8212- scoring rubric activates for bid targeting, not just observation. {\f1 revenue_stage} now drives prioritization. Tag opportunities as {\f1 phase:1 stage:bid_candidate}.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Victor} \u8212- drafts SBIR Phase I proposals (SF-33, SF-1449 structure). Drafts pilot MOUs. Drafts pre-seed pitch memo. Every proposal carries {\f1 [ITAR_REVIEW_REQUIRED]} and {\f1 [CMMC_RISK]} flags as triggered.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Archimedes} \u8212- activates. First demo package template. First after-action report template. Test-run logging live for any pilot work.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Solomon} \u8212- monthly P&L begins. Investor pipeline tracker live. SBIR win/loss analysis. CMMC L1 score reported weekly in {\f1 /status}.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Dynamic metrics tracked\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 sbir_phase_1_submitted} (target: 3), {\f1 sbir_phase_1_won} (target: 1)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 pilots_signed} (target: 1)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 investor_conversations_logged} (target: 30)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 whitepaper_distribution} (target: 200)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 employees_hired} (target: 1)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 cmmc_l1_score} (target: 15/15)\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Risk flags Aurum escalates\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Zero SBIR submissions after 3 months \u8594 ? Marcus forces writing block\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 investor_conversations_logged < 10} after 4 months \u8594 ? Solomon: \u8220"fundraising is not started, the clock is starting\u8221"\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab No technical co-founder conversation after 4 months \u8594 ? Solomon: \u8220"you cannot build the stack alone, this is the constraint\u8221"\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 PHASE 2 \u8212- FOCUSED CREATION\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Duration target:} 12 months. Stall threshold: 15 months. {\b Revenue target:} $500K\u8211-$2M (SBIR Phase II, pilot expansions, pre-seed cash in the bank). {\b Capital state:} Pre-seed closed ($3M\u8211-$5M). 18\u8211-24 month runway.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Entry state\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Phase 1 all 7 signals met. First contract won. First pilot signed. First hire made.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Exit criteria (must hit all 8)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab {\b Pre-seed closed} \u8212- $3M\u8211-$5M raised. Term sheet to close in <8 weeks. Lead investor reputable defense or deep-tech.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab {\b Team at 6} \u8212- founder, 2 autonomy engineers, 1 ML engineer, 1 systems/edge engineer, 1 BD/GovCon lead\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab {\b Aurum Core v1 shipped internally} \u8212- simulation environment + edge autonomy runtime. Passes internal air+ground teaming scenario test.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab {\b SBIR Phase II won} \u8212- $1M\u8211-$2M follow-on. Minimum 1.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 5.\tx360\tab {\b Paid pilot delivered} \u8212- after-action report signed by customer. Reusable in past-performance sections.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 6.\tx360\tab {\b SECRET facility clearance in motion} \u8212- FSO sponsor identified, DCSA liaison contacted, paperwork submitted\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 7.\tx360\tab {\b 5 prime conversations active} \u8212- Anduril, Lockheed, Northrop, Raytheon, General Atomics, Kratos, Textron, GDLS, Boeing Defense. At least 5 at NDA-or-further stage.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 8.\tx360\tab {\b ITAR + DFARS posture documented} \u8212- internal compliance manual live; no violations flagged by Aurum compliance tracker.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Founder\u8217's week (Phase 2)\par}
+{
+\trowd \trgaph120
+\clbrdrb\brdrs\cellx4320\clbrdrb\brdrs\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Day\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Allocation\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Mon\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 3h engineering review \u8212- architecture, test results\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Tue\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 3h BD \u8212- prime calls, program office updates\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Wed\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 3h investor / board prep\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Thu\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 3h recruiting \u8212- pipeline, interviews, closes\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Fri\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 3h Solomon review + monthly all-hands\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx4320\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Daily\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Always 1h building personally. Never stop being technical.\par}
+\cell}
+}
+\intbl\row}
+{\pard \ql \f0 \sa180 \li0 \fi0 \par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Agent workstreams (Phase 2)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Marcus} \u8212- now coordinating a 6-person team. Daily brief extended to include engineering milestones, hiring pipeline health, prime conversation status.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Iris} \u8212- targeting gets sharper. Now tracking OTA announcements, prototype awards to competitors, and SBIR Phase III commercialization targets. Flags Phase II deadlines 6 weeks out, 2 weeks out, 2 days out.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Victor} \u8212- draft volume increases: Phase II proposals, teaming agreement drafts, data room updates, investor pack revisions, customer after-action reports. All versioned in {\f1 products}.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Archimedes} \u8212- logs every simulation run and every field test. Demo package matures to production quality. Feeds outcomes to {\f1 outcome-logger} for model self-improvement loop.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Solomon} \u8212- monthly board update drafted. Burn rate vs runway delta. Cap table modeling (SAFE \u8594 ? Seed conversion). Investor pipeline health. OEM deal tracker live.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Dynamic metrics tracked\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 pre_seed_usd_closed} (target: $3M\u8211-$5M)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 team_size} (target: 6)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 aurum_core_v1_internal_test_pass} (bool)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 sbir_phase_2_won} (target: 1)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 pilots_delivered_with_aar} (target: 1)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 secret_clearance_stage} (enum: not_started / sponsor / submitted / in_adjudication / granted)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 prime_conversations_at_nda_or_beyond} (target: 5)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 runway_months_remaining} (target: >12)\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Risk flags Aurum escalates\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 runway_months_remaining < 9} \u8594 ? Solomon forces weekly founder review; investor push\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 team_size < 4} after 6 months \u8594 ? Solomon: \u8220"hiring is the bottleneck, drop the engineering time, fix this\u8221"\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 aurum_core_v1_test_pass = false} after 9 months \u8594 ? Solomon: \u8220"scope is wrong, simplify or extend runway\u8221"\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Any prime conversation stale >30 days \u8594 ? Marcus escalates\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 PHASE 3 \u8212- STRATEGIC LAUNCH\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Duration target:} 12 months. Stall threshold: 18 months. {\b Revenue target:} $3M\u8211-$10M (first OTA, seed round cash, multi-SBIR revenue). {\b Capital state:} Seed closed ($12M\u8211-$20M). 24+ month runway.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Entry state\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Phase 2 all 8 signals met. Core shipped internally. Pre-seed closed. Clearance in motion. Primes engaged.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Exit criteria (must hit all 8)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab {\b Seed round closed} \u8212- $12M\u8211-$20M. Tier-1 defense VC lead (Lux, Founders Fund, Andreessen defense, 8VC, Shield Capital).\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab {\b First OTA / prototype contract won} \u8212- $500K\u8211-$5M. DIU CSO, SOFWERX OTA, or NAMC consortium.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab {\b SECRET FCL granted}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab {\b 3+ SBIR Phase II in flight or won}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 5.\tx360\tab {\b Aurum Core deployed on 1 real platform} \u8212- hardware partner selected, integration executed, field trial completed\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 6.\tx360\tab {\b First demo telemetry flywheel turn} \u8212- contested-environment run data feeding back into models. Measurable capability delta on next run.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 7.\tx360\tab {\b Team at 15}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 8.\tx360\tab {\b 1 signed teaming agreement with a prime} \u8212- NDA \u8594 ? LOI \u8594 ? signed. Minimum one.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Agent workstreams (Phase 3)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Marcus} \u8212- coordinating 15 people is beyond keyword routing alone. LLM classification becomes primary. Multi-project tracking. Cross-agent task dependencies enforced.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Iris} \u8212- now tracking Program of Record acquisition strategies, RFP predictions, congressional markup signals. Scoring tuned against historical win/loss.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Victor} \u8212- proposal volume peaks. Major proposal submissions roughly biweekly. Version control disciplined. Every proposal has a post-mortem outcome attached.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Archimedes} \u8212- coordinating real field demos. Multi-day trials. Integration with hardware partners. After-action reports reused across proposals.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Solomon} \u8212- competitive intelligence synthesis monthly. Board pack quarterly. Series A thesis forming. M&A candidate scouting begins.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Dynamic metrics tracked\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 seed_usd_closed}, {\f1 first_ota_usd_won}, {\f1 fcl_granted} (bool)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 sbir_phase_2_in_flight_or_won} (target: 3)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 platforms_deployed_on} (target: 1)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 team_size} (target: 15)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 prime_teaming_agreements_signed} (target: 1)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 telemetry_hours_collected} (target: 100+ real-world, 1000+ sim)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\f1 flywheel_delta_measurable} (bool: does the next model beat the prior on held-out contested-env scenario?)\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 PHASE 4 \u8212- EVOLUTION\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Duration target:} 24 months. Stall threshold: 36 months. {\b Revenue target:} $25M\u8211-$100M ARR. {\b Capital state:} Series A + Series B closed. $80M\u8211-$200M cumulative.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Exit criteria (all 6)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab {\b Program of Record win} \u8212- inclusion in RCV-L, SMET, FTUAS, CCA, Launched Effects, or Replicator successor\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab {\b Series A + Series B closed}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab {\b Team at 60}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab {\b Autonomy stack deployed across multiple platform families} \u8212- air AND ground\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 5.\tx360\tab {\b 2+ prime teaming agreements active; 1+ delivering integrated product}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 6.\tx360\tab {\b 1 small competitor acquired or acqui-hired} \u8212- Zuckerberg lane: when conviction is high, move aggressively to consolidate\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Agent workstreams (Phase 4)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Marcus} \u8212- orchestrates cross-functional tracks: engineering, program management, BD, compliance, M&A diligence\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Iris} \u8212- now includes legislative intelligence (congressional budget markups, NDAA provisions, AUKUS/NATO procurement signals)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Victor} \u8212- major proposals are team-authored; Victor is scaffold + compliance + version control, not primary author\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Archimedes} \u8212- demo operations institutionalized; customer success / sustainment reports flowing\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Solomon} \u8212- M&A diligence support. Deal memo drafting. Cap table modeling for acquisitions. Investor update cadence matures into full IR function.\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 PHASE 5 \u8212- COMPOUNDING\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Duration target:} Indefinite (Year 8+). {\b Revenue target:} $250M \u8594 ? $1B ARR. {\b Capital state:} Growth rounds, possible pre-IPO, strategic partnerships.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Exit criteria (to \u8220"done\u8221" state)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab {\b $1B ARR run-rate}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab {\b De facto autonomy standard} \u8212- cited in DoD acquisition language; AUKUS + NATO adoption\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab {\b IPO readiness OR strategic acquisition offer \u8805 ? $6B}\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab {\b Founder ownership \u8805 ? 16% post-all-dilution}\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 At this phase Aurum is no longer the entire operational stack. It is one of many internal systems. But Marcus remains the founder\u8217's daily interface.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 THE DYNAMIC MECHANISM\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 How Aurum knows what phase you\u8217're in\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 on every morning briefing:\line
+  phase = config.climb_phase\line
+  signals = climb_signals WHERE phase = \{current_phase\}\line
+  met = count(signals WHERE met = true)\line
+  total = count(signals)\line
+  time_in_phase = now() - config.climb_phase_entered_at\line
+  stall_threshold = phase_definitions[phase].stall_threshold\line
+\line
+  if met == total:\line
+    Solomon drafts advancement memo (HITL-gated)\line
+  if time_in_phase > stall_threshold:\line
+    Solomon drafts stall memo (HITL-gated): advance, reset, or pivot-tactic\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 How signals get marked \u8220"met\u8221"\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Automatic} \u8212- data-driven signals (contract won, funds wired, lint gate passing). Aurum updates {\f1 climb_signals.met = true} with {\f1 evidence_ref} pointing to the source row.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Founder-confirmed} \u8212- qualitative signals (lane mastery, operator interviews). Founder types {\f1 /climb mark <signal_id>} with evidence (link, note, memory ref). Aurum logs the confirmation in {\f1 audit_log}.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 How Aurum surfaces the next action\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 For each unmet signal, Aurum computes: - {\b Owner agent} \u8212- whose mandate covers this signal - {\b Last movement} \u8212- when did this signal last get a new evidence entry - {\b Blocker type} \u8212- founder time, capital, external approval, technical risk, relationship - {\b Next concrete action} \u8212- specific, doable within one week\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Top 3 actions across all unmet signals go into Marcus\u8217's morning brief.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 How Aurum adapts when reality changes\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Pivot-within-wedge} \u8212- tactic change (e.g., lead with air instead of ground) is allowed at any phase; founder types {\f1 /climb tactic <note>}; Solomon logs + re-orders signal priorities\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Pivot-out-of-wedge} \u8212- blocked. Prime Directive rule 3 enforces the wedge. If founder asks, Aurum requires two explicit confirmations 24h apart, and a written memo justifying the change, stored in {\f1 audit_log} with severity {\f1 critical}.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Phase reset} \u8212- if signals that were {\f1 met} become stale (e.g., pilot customer walks), founder or Solomon can flip them back. Logged. Re-entered time-in-phase.\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 FIRST 90 DAYS \u8212- PHASE 0 EXECUTION\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Most businesses die in the first 90 days because nothing concrete shipped. Don\u8217't die.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Weeks 1\u8211-2:} Aurum stood up (B0\u8211-B2). Founder reads 10 DoD program documents. Start problem notebook.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Weeks 3\u8211-4:} Aurum operational (B3\u8211-B3.5). First 3 operator reach-outs sent. First 5 problem notebook entries written. First draft of digital product #1 (autonomy procurement guide).\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Weeks 5\u8211-6:} First operator interview completed (recorded or noted). 10 notebook entries. Digital product #1 published on Gumroad or similar with $99 price point.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Weeks 7\u8211-8:} Product #2 draft (multi-domain autonomy architecture playbook). Second operator interview. 15 notebook entries. First 3 digital product sales.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Weeks 9\u8211-10:} Product #2 published at $499. Third operator interview. Competitor map 50% complete. Full Aurum build done through B5.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Weeks 11\u8211-12:} Product #3 drafted (operator training module). Fourth operator interview. Competitor map complete. Aurum B6\u8211-B7 done. Full 5-agent system running daily.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Weeks 13:} Solomon runs first full phase review. Status of all 6 Phase 0 signals. Founder decision: stay-in-phase and push to finish, or adjust cadence.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 THE STATE MACHINE (DB-BACKED)\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b New {\f1 climb_phase} table} (add in B5.5 migration):\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 climb_phase   id INT, number INT (0-5), name TEXT, \line
+              duration_months INT, stall_threshold_months INT,\line
+              entered_at DATETIME, exited_at DATETIME NULL\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b New {\f1 climb_signals} table:}\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 climb_signals id INT, phase_id INT, signal_id TEXT, name TEXT,\line
+              owner_agent TEXT, signal_type TEXT ('auto'|'confirmed'),\line
+              met BOOL, met_at DATETIME NULL, evidence_ref TEXT NULL,\line
+              target_numeric REAL NULL, current_numeric REAL NULL\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Config keys:} - {\f1 climb_phase} \u8212- current phase number - {\f1 climb_phase_entered_at} \u8212- ISO timestamp - {\f1 climb_auto_advance_enabled} \u8212- bool, default false (HITL always)\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b New telegram commands} (B5.5): - {\f1 /climb} \u8212- current phase, signals met/unmet, time in phase, next 3 actions - {\f1 /climb mark <signal_id> [note]} \u8212- founder marks a qualitative signal met - {\f1 /climb tactic <note>} \u8212- log a within-wedge tactic change - {\f1 /climb advance} \u8212- HITL request to advance phase; Solomon drafts memo\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 OPERATING DISCIPLINES ACROSS EVERY PHASE\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 These never change. From Buffett, Bezos, Musk, Zuck.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab {\b Never leave the wedge.} Tempting adjacencies will appear at every phase. The only correct answer is no.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab {\b Founder codes at every phase.} Phase 0 through Phase 5. First principles requires staying technical.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab {\b Day 1 mentality at every phase.} No ceremony. No bureaucracy. No excess titles.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab {\b The flywheel is the moat.} Every phase must turn it \u8212- even Phase 0 via simulation data and operator interviews.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 5.\tx360\tab {\b Velocity scales with conviction.} Patient in 0\u8211-1. Deliberate in 2\u8211-3. Ruthless in 4\u8211-5.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 6.\tx360\tab {\b HITL on everything irreversible.} Every external action, every dollar spent, every commitment. Forever.\sa180\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 THE CLIMB, STATED SIMPLY\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Phase 0: learn the lane cold, ship 3 things, talk to 5 operators Phase 1: win the first SBIR, sign the first pilot, hire engineer #1 Phase 2: close pre-seed, ship Core v1, deliver a pilot, start clearance Phase 3: close seed, win first OTA, deploy on a real platform Phase 4: win a Program of Record, acquire a competitor, teaming with primes Phase 5: $1B ARR, IPO or acquire, AI autonomy standard\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Every rung earned. No skipping. No pivoting out. Aurum tracks every step.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\i One company. One mission. One moat.} {\i Phase 0 to Phase 5. Agents execute. Founder decides. Aurum keeps score.}\par}
+}

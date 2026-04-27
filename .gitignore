@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment secrets — never commit
+.env
+.env.*
+!.env.example
+
+# SQLite database files
+data/
+*.db
+*.sqlite
+
+# OS / editor noise
+.DS_Store
+.vscode/
+*.log
+
+# pnpm / node-gyp artifacts
+.pnpm-store/
+build/

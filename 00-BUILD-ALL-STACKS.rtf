@@ -1,0 +1,176 @@
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 AURUM \u8212- CLAUDE MAX BUILD ORCHESTRATOR\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 This directory ({\f1 claude_max_package/}) holds the canonical docs + per-stack packages for all seven Aurum versions. The actual Prime code lives in a sibling directory ({\f1 ~/Sync/Strategic Projects/Agentic Bots/Aurum Defense Build/}). Use this file as your master prompt when you want Claude Max to build or continue building any of the seven stacks.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Layout you\u8217're looking at\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 ~/Sync/Strategic Projects/\line
+\u9500 ?\u9472 ?\u9472 ? Agentic Bots/\line
+\u9474 ?   \u9492 ?\u9472 ?\u9472 ? Aurum Defense Build/                    \u8592 ? STACK 01 \u8212- Prime (active code)\line
+\u9492 ?\u9472 ?\u9472 ? Agentic Bots Documentation/\line
+    \u9492 ?\u9472 ?\u9472 ? 0 Final Aurum Business Vision/\line
+        \u9492 ?\u9472 ?\u9472 ? claude_max_package/                 \u8592 ? YOU ARE HERE\line
+            \u9500 ?\u9472 ?\u9472 ? 00-BUILD-ALL-STACKS.md          (this file \u8212- master orchestrator)\line
+            \u9500 ?\u9472 ?\u9472 ? README.md                       (architecture reference)\line
+            \u9500 ?\u9472 ?\u9472 ? 01-Aurum-Prime/                 (Prime's docs: 01-Strategy, 02-Build-Spec, 03-Execution, 00-START-HERE.rtf)\line
+            \u9500 ?\u9472 ?\u9472 ? 02-Aurum-Engineering/           (Engineering stack docs + agents/)\line
+            \u9500 ?\u9472 ?\u9472 ? 03-Aurum-Commercial/            (Commercial stack docs + agents/)\line
+            \u9500 ?\u9472 ?\u9472 ? 04-Aurum-Capital/               (Capital stack docs + agents/)\line
+            \u9492 ?\u9472 ?\u9472 ? 05-Aurum-Executive/             (Executive stack docs + agents/)\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Key rule:} Prime\u8217's runtime code is at {\f1 ~/Sync/Strategic Projects/Agentic Bots/Aurum Defense Build/}. Stacks 02\u8211-05 are doc-only until Prime completes Batches B0\u8211-B7, then they clone Prime\u8217's code via rsync.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 What each Aurum version is\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 All 7 stacks are {\b complete redundant copies} of the same 5-agent system (Marcus, Iris, Victor, Archimedes, Solomon). Byte-identical prime-directive, byte-identical MANDATE.json, byte-identical security modules, byte-identical compliance modules, byte-identical LangGraph wiring, byte-identical 19-table core DB.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Only three things differ between stacks: - {\f1 src/config/bias.ts} \u8212- default brief ordering - {\f1 src/agents/<agent>/SOUL.md} \u8212- tone/altitude of voice - {\f1 src/gateway/defaults.ts} \u8212- {\f1 /help} surface ordering\par}
+{
+\trowd \trgaph120
+\clbrdrb\brdrs\cellx1728\clbrdrb\brdrs\cellx3456\clbrdrb\brdrs\cellx5184\clbrdrb\brdrs\cellx6912\clbrdrb\brdrs\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 #\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Stack\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Bias\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Operator\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Priority\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx1728\cellx3456\cellx5184\cellx6912\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 01\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Prime ({\f1 Aurum Defense Build/})\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 founder\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Founder\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 1\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx1728\cellx3456\cellx5184\cellx6912\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 02\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Engineering ({\f1 02-Aurum-Engineering/})\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 engineering\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 CTO\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 5\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx1728\cellx3456\cellx5184\cellx6912\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 03\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Commercial ({\f1 03-Aurum-Commercial/})\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 commercial\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Head of Sales\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 4\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx1728\cellx3456\cellx5184\cellx6912\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 04\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Capital ({\f1 04-Aurum-Capital/})\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 capital\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 CFO\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 3\par}
+\cell}
+}
+\intbl\row}
+{
+\trowd \trgaph120
+\cellx1728\cellx3456\cellx5184\cellx6912\cellx8640
+\trkeep\intbl
+{
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 05\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 Executive ({\f1 05-Aurum-Executive/})\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 executive\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 CEO / COO\par}
+\cell}
+{{\pard\intbl \ql \f0 \sa0 \li0 \fi0 2\par}
+\cell}
+}
+\intbl\row}
+{\pard \ql \f0 \sa180 \li0 \fi0 \par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Any one stack can carry the entire business if the others are offline. Redundancy is the strategy.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 How Claude Max should build these\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Step 1 \u8212- Build Prime first\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Open Claude Max in the Prime directory:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 ~/Sync/Strategic Projects/Agentic Bots/Aurum Defense Build\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Prime is the origin. Its {\f1 CLAUDE.md} at the root of that directory is authoritative for Batches B0\u8211-B7. Do not scaffold Stacks 02\u8211-05 until Prime has passed the B7 lint gate (zero warnings, zero errors).\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Step 2 \u8212- When Prime completes B0\u8211-B7, build each other stack\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Open Claude Max in the stack directory you want to build next, e.g.:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 ~/Sync/Strategic Projects/Agentic Bots Documentation/0 Final Aurum Business Vision/claude_max_package/02-Aurum-Engineering\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Then open {\f1 00-START-HERE.rtf} in that directory. It contains the exact first-message prompt to paste into Claude Max for that stack. The stack\u8217's {\f1 02-Build-Spec/CLAUDE.md} is the authoritative build spec for that stack.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Each non-Prime stack: 1. Clones Prime\u8217's {\f1 src/} tree via rsync (command in the stack\u8217's {\f1 02-Build-Spec/CLAUDE.md}) 2. Swaps {\f1 src/config/bias.ts}, {\f1 src/agents/*/SOUL.md}, {\f1 src/gateway/defaults.ts} for the role-biased versions 3. Leaves MANDATE.json, prime-directive, security modules, compliance modules, LangGraph wiring byte-identical 4. Passes the cross-stack integrity check at cold start 5. Wires {\f1 runtime/ledger-producer.ts} + {\f1 runtime/ledger-consumer.ts} with env {\f1 LEDGER_PATH=~/Sync/Aurum-Shared/ledger.jsonl} 6. On Capital only: wires {\f1 runtime/financial-key-scope-check.ts} \u8212- halts boot if any write-scoped financial key is present 7. Passes the lint gate \u8212- zero warnings, zero errors\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Step 3 \u8212- Wire up the shared event ledger\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Shared across all stacks:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \f1 ~/Sync/Aurum-Shared/\line
+\u9500 ?\u9472 ?\u9472 ? ledger.jsonl                         (append-only, HMAC-signed, AES-256-GCM payloads)\line
+\u9500 ?\u9472 ?\u9472 ? ledger.checkpoints/<stack>.last_offset\line
+\u9500 ?\u9472 ?\u9472 ? integrity/\{prime-directive,mandates,security-modules\}.sha256\line
+\u9492 ?\u9472 ?\u9472 ? primary.marker                       (\{primary_stack, since, 2-of-2 promotion tokens\})\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Prime generates this directory\u8217's integrity hashes at the end of B7. Each other stack reads those hashes at cold start and refuses to boot if any shared module has drifted.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Step 4 \u8212- Run all 5 in parallel; any one is promotable to Primary\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 At any moment, exactly one stack is Primary (sends external comms, runs briefs). The others are Standby (consume ledger, stay current, process internally). Promotion Standby \u8594 ? Primary is 2-of-2 HITL.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 What to paste into Claude Max \u8212- by stack\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Prime (Stack 01)\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Open Claude Max in {\f1 ~/Sync/Strategic Projects/Agentic Bots/Aurum Defense Build/}. Open {\f1 01-Aurum-Prime/00-START-HERE.rtf} in this directory for the orchestration prompt, or use Prime\u8217's own root {\f1 CLAUDE.md} as the build spec.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Stacks 02\u8211-05\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 For each of 02-Aurum-Engineering, 03-Aurum-Commercial, 04-Aurum-Capital, 05-Aurum-Executive:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab Open Claude Max in that stack\u8217's directory (inside {\f1 claude_max_package/})\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab Open {\f1 00-START-HERE.rtf} in that stack\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab Copy the first-message prompt (STEP 2 section of that file)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab Paste into Claude Max as your first message\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Each stack\u8217's {\f1 00-START-HERE.rtf} is specifically tuned to that stack\u8217's bias and activation rules.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Do / Don\u8217't\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Do:} - Build Prime first, fully, through Batch B7 lint gate - Activate each additional stack only when its trigger is met (first eng hire \u8594 ? 02, first BD hire \u8594 ? 03, etc.) OR when you want redundancy servers - Rsync-clone from Prime; never hand-duplicate code - Keep {\f1 AURUM_MASTER_KEY} and {\f1 ENCRYPTION_KEY} per-stack isolated - Keep {\f1 LEDGER_SIGNING_KEY} and {\f1 LEDGER_ENCRYPTION_KEY} shared across stacks - Run the cross-stack integrity check at every cold start - Run the financial-key scope check at every Capital cold start - Run the security-baseline batch gate (per {\f1 01-Strategy/07-Security-Baseline.md}) at the end of every batch B1\u8211-B7 \u8212- demonstrate gate output before marking DONE - Honor the role delegation (per {\f1 01-Strategy/08-Role-Delegation.md}) \u8212- emit ledger handoff events when a task clearly belongs to another stack\u8217's lane\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\b Don\u8217't:} - Modify {\f1 prime-directive.ts} on any stack (byte-identical rule enforced) - Weaken MANDATE.json on any stack - Diverge security or compliance modules - Bypass 2-of-2 HITL for primary promotion or external board/investor/press sends - Use write-scoped financial API keys on the Capital stack - Skip a SEC-### Critical control because \u8220"we\u8217'll add it later\u8221" \u8212- Critical controls are boot-blocking - Accept lane-duplication between stacks; if two stacks claim the same task, escalate to Prime via {\f1 handoff.emitted} - Git push without explicit owner instruction - Let a Standby with > 72h of unconsumed ledger self-promote\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Reference \u8212- read these in order\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab {\f1 README.md} in this directory \u8212- architecture overview\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab {\f1 01-Aurum-Prime/01-Strategy/05-Multi-Stack-Architecture.md} \u8212- the redundancy design in full\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab {\f1 01-Aurum-Prime/01-Strategy/06-Operational-Hardening.md} \u8212- DR drills, canary, compaction, physical distribution, cost rollup, schema migration\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab {\f1 01-Aurum-Prime/01-Strategy/07-Security-Baseline.md} \u8212- {\b non-negotiable} security floor for every stack (Three Security Laws, SEC-### control register, validation gates per batch)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 5.\tx360\tab {\f1 01-Aurum-Prime/01-Strategy/08-Role-Delegation.md} \u8212- which stack owns which business function (Sales, Marketing, HR, Engineering, Finance, Compliance, Legal, Board, M&A)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 6.\tx360\tab {\f1 01-Aurum-Prime/02-Build-Spec/Technical-BRD.md} \u8212- canonical BRD\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 7.\tx360\tab {\f1 01-Aurum-Prime/03-Execution/Execution-Plan-Tasks.csv} \u8212- B0\u8211-B7 worklist\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 8.\tx360\tab {\f1 01-Aurum-Prime/01-Strategy/01-Vision-Strategic-Builder-Path.md} \u8212- business vision\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 9.\tx360\tab {\f1 01-Aurum-Prime/01-Strategy/02-Climb-Plan-Dynamic-Runbook.md} \u8212- climb phases\sa180\par}
+{\pard \ql \f0 \sa180 \li720 \fi0 {\b Critical:} {\f1 07-Security-Baseline.md} is byte-identical across all seven stacks. No stack ships or boots with real data unless every Critical SEC-### control passes. Security baseline is enforced at batch-gate time (B1 through B7) \u8212- Claude Max must demonstrate gate output before marking a batch DONE.\par}
+{\pard \qc \f0 \sa180 \li0 \fi0 \emdash\emdash\emdash\emdash\emdash\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 {\i Seven stacks. One company. One mission. One moat. Any stack can carry the load.}\par}

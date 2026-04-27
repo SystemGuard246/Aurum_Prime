@@ -1,0 +1,33 @@
+Framework,Feature_Name,Adoption_Level,Target_Aurum_File,Specific_Change,Dependency_Added,Batch,Priority
+OpenClaw,Gateway/node runtime,DIRECT_CODE,src/gateway/gateway.ts,Already base runtime - locked down with skill-firewall hash checking,none,B0,P0
+OpenClaw,Local-first device node,CONCEPTUAL,src/gateway/gateway.ts,Devices treated as tools calling Aurum brain via API — Aurum is intelligence layer,none,B1,P1
+OpenClaw,Plugin/extension surface,DIRECT_CODE,src/security/skill-firewall.ts,Skill system IS the plugin surface - locked via MANIFEST.json SHA-256 + timeout,none,B3,P0
+LangGraph,Workflow state machine,DIRECT_CODE,src/graph/aurum-graph.ts,Replace custom task-state-machine.ts with StateGraph; define state shape per agent turn,@langchain/langgraph,B4.5,P0
+LangGraph,Human-in-the-loop graph,DIRECT_CODE,src/graph/hitl-node.ts,interrupt() node wired to token-exchange.ts; resume via Command after human approval,@langchain/langgraph,B4.5,P0
+LangGraph,SQLite checkpointer,DIRECT_CODE,src/graph/checkpointer.ts,SQLite-backed checkpointer replacing custom FSM checkpoint — survives process restart,@langchain/langgraph,B4.5,P0
+LangGraph,Graph compilation/invocation,DIRECT_CODE,src/graph/execution-loop.ts,Replace custom execution-loop.ts with LangGraph compiled graph.invoke(),@langchain/langgraph,B4.5,P0
+LangGraph,Core primitives,DIRECT_CODE,src/graph/*.ts,Base primitives for StateGraph nodes and conditional edges,@langchain/core,B0,P0
+Hermes Agent,Self-improving skills,CONCEPTUAL,src/agents/self-evolution/skill-synthesizer.ts,After synthesis auto-run skill 3x log outcomes — human-gated Solomon approval required,none,B6,P1
+Hermes Agent,Cross-session memory,CONCEPTUAL,src/brain.ts,SQLite memories table rehydrated on every think() call — persists across Telegram sessions,none,B2,P1
+Hermes Agent,Messaging continuity,LATER,src/gateway/gateway.ts,Placeholder — cross-channel Slack/WhatsApp continuity deferred to v3,none,B7+,P3
+Hermes Agent,Scheduled automations,LATER,src/heartbeat/heartbeat.ts,Placeholder — advanced cron task engine deferred; basic heartbeat already built,none,B7+,P3
+CrewAI,Collaborative delegation,CONCEPTUAL,src/agents/marcus/index.ts,Explicit role definitions and typed handoff contracts replacing keyword-only routing,none,B5,P1
+CrewAI,Role handoff contracts,CONCEPTUAL,src/orchestrator.ts,Structured handoff schema: {from_agent to_agent task context} validated on every delegation,none,B5,P1
+AutoGen,Event-driven workflows,REFERENCE_ONLY,NONE,Read for coordination patterns only — AutoGen in maintenance mode; no code borrowed,none,N/A,P4
+Open Interpreter,Sandboxed execution,CONCEPTUAL,src/security/skill-firewall.ts,Add allowed-operations list per skill in MANIFEST.json on top of existing hash+timeout,none,B3,P1
+Letta/MemGPT,In-context memory,CONCEPTUAL,src/brain.ts,Already exists — last 40 messages in context window; trim at 3000 estimated tokens,none,B2,P0
+Letta/MemGPT,External memory,CONCEPTUAL,src/db.ts,Already exists — SQLite memories table with encrypted facts and tags,none,B2,P0
+Letta/MemGPT,Memory compression,CONCEPTUAL,src/brain.ts,NEW — LLM summarizes memories older than 30 days before archiving via heartbeatThink(),none,B6,P1
+NemoClaw,Secure runtime wrapper,REFERENCE_ONLY,NONE,Study only — alpha not production-ready; emergency-shutdown.ts covers our kill-switch need,none,N/A,P4
+NeMo Agent Toolkit,Enterprise observability,LATER,src/health/doctor.ts,Placeholder — enterprise tracing telemetry and evals deferred to post-v1 launch,none,B7+,P3
+SwarmClaw,Parallel subagent dispatch,DIRECT_CODE,src/runtime/subagent-swarm.ts,Port subagent-swarm.ts pattern — parallel spawn with maxConcurrency cap quorum join cycle detection failure classification. Used by Iris to parallel-scan SAM.gov SBIR.gov grants.gov USASpending.gov,none,B1.5,P0
+SwarmClaw,Heartbeat wake service with auto-disable,DIRECT_CODE,src/runtime/heartbeat-service.ts,60s autonomous wake ticks with exponential backoff after 3 failures and auto-disable after 10 consecutive fails. Upgrades current heartbeat.ts,none,B1.5,P0
+SwarmClaw,Delegation job queue,DIRECT_CODE,src/runtime/delegate.ts,Durable job state machine with resume IDs for spawning long-running tasks (RFP scans proposal drafts demo reports),none,B1.5,P1
+SwarmClaw,Mission service,DIRECT_CODE,src/runtime/mission-service.ts,Goal + budget + milestone tracking for long-running swarm operations — Archimedes uses this for demo lifecycle,none,B1.5,P1
+DeepAgents,write_todos task breakdown,CONCEPTUAL,src/orchestrator.ts,Marcus auto-decomposes complex multi-step objectives into tracked subtasks before delegation,none,B5,P1
+DeepAgents,Sub-agent context isolation,CONCEPTUAL,src/graph/aurum-graph.ts,Each agent node gets isolated context window — prevents context pollution between agents,none,B4.5,P1
+Aurum-Python-Legacy,NL intent router,DIRECT_CODE,src/orchestrator.ts,Port nl_router.py LLM-based intent classifier (16 intents) replacing pure keyword routing in Marcus,none,B5,P0
+Aurum-Python-Legacy,Pattern engine,DIRECT_CODE,src/learning/pattern-engine.ts,Port learning/pattern_engine.py — detects recurring business ops patterns beyond failure detection in outcome-logger,none,B6.5,P1
+Aurum-Python-Legacy,Preference model,DIRECT_CODE,src/learning/preference-model.ts,Port learning/preference_model.py — learns founder preferences (risk tolerance communication style) from approval/rejection history,none,B6.5,P1
+Aurum-Python-Legacy,Knowledge writer,DIRECT_CODE,src/learning/knowledge-writer.ts,Port learning/knowledge_writer.py — persists structured business knowledge from conversations into knowledge table,none,B6.5,P1
+Aurum-Python-Legacy,Business ops learner,DIRECT_CODE,src/learning/business-ops-learner.ts,Port learning/business_ops_learner.py — tracks which strategies produce revenue — feeds Solomon,none,B6.5,P2

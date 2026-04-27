@@ -1,0 +1,55 @@
+{
+  "_comment": "SHA-256 hashes populated at build time via scripts/hash-skills.ts. Stubs registered with placeholder hashes.",
+  "daily-summary": {
+    "description": "Generate daily operational briefing for operator",
+    "allowedEnv": ["prime", "executive"],
+    "risk_tier": 1,
+    "allowed_operators": ["marcus-local"],
+    "sha256": "PLACEHOLDER_daily-summary"
+  },
+  "summarize": {
+    "description": "Summarize document or conversation thread",
+    "allowedEnv": ["prime", "engineering", "commercial", "capital", "executive", "marketing", "people"],
+    "risk_tier": 1,
+    "allowed_operators": ["marcus-local", "victor-local", "curie"],
+    "sha256": "PLACEHOLDER_summarize"
+  },
+  "search": {
+    "description": "Search SAM.gov and government contract databases",
+    "allowedEnv": ["prime", "commercial"],
+    "risk_tier": 2,
+    "allowed_operators": ["iris"],
+    "sha256": "PLACEHOLDER_search"
+  },
+  "report": {
+    "description": "Generate structured status or after-action report",
+    "allowedEnv": ["prime", "engineering", "commercial", "capital", "executive", "marketing", "people"],
+    "risk_tier": 1,
+    "allowed_operators": ["marcus-local", "asimov", "curie"],
+    "sha256": "PLACEHOLDER_report"
+  },
+  "rfp-scan": {
+    "description": "Scan and score RFP documents for bid/no-bid recommendation",
+    "allowedEnv": ["prime", "commercial"],
+    "risk_tier": 2,
+    "allowed_operators": ["iris", "victor-local"],
+    "sha256": "PLACEHOLDER_rfp-scan"
+  },
+  "email-draft": {
+    "description": "Draft professional email for operator review — never sent autonomously",
+    "allowedEnv": ["prime", "commercial", "executive"],
+    "risk_tier": 3,
+    "allowed_operators": ["victor-local"],
+    "sha256": "PLACEHOLDER_email-draft",
+    "hitl_required": true
+  },
+  "shell": {
+    "description": "Execute approved shell commands in sandboxed environment",
+    "allowedEnv": ["engineering"],
+    "risk_tier": 4,
+    "allowed_operators": ["edison"],
+    "sha256": "PLACEHOLDER_shell",
+    "hitl_required": true,
+    "reversibility": "low"
+  }
+}
